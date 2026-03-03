@@ -1,0 +1,7 @@
+# Archivos generados dinámicamente
+uploads/
+comprobantes/
+actas/
+certificados/
+*.pdf
+*.log

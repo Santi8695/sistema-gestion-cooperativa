@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVISAB Admin | Unidad Habitacional</title>
+    <link rel="stylesheet" href="../../Assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="loader">
+        <div class="home">
+            <div class="spinner"></div>
+            <div class="home-body">
+                <div class="door"></div>
+                <div class="window"></div>
+            </div>
+        </div>
+    </div>
+
+    <aside>
+        <div class="contenidoAside">
+            <a href="./cooperativa.php"><img src="../../Assets/img/cooperativas-vector-logo.png"
+                    alt="Logo de COVISAB"></a>
+            <ul>
+                <li> <i class="fa-solid fa-chart-line" style="color: #ffffff;"></i><a
+                        href="./backoffice.html">Dashboard</a></li>
+                <li> <i class="fa-solid fa-house" style="color: #e67e22;"></i> <a class="activo"
+                        href="./unidadHabitacionalAdmin.html">Unidad Habitacional</a></li>
+                <li><i class="fa-solid fa-hammer" style="color: #ffffff;"></i><a href="./tareasAdmin.html">Tareas</a>
+                </li>
+                <li><i class="fa-solid fa-dollar-sign" style="color: #ffffff;"></i><a href="./pagosAdmin.html">Pagos</a>
+                </li>
+                <li><i class="fa-solid fa-file-medical" style="color: #ffffff;"></i><a
+                        href="./justificantesAdmin.html">Justificantes</a></li>
+                <li><i class="fa-solid fa-handshake" style="color: #ffffff;"></i><a
+                        href="./asambleasAdmin.html">Asamblea</a>
+                </li>
+
+                <li><i class="fa-solid fa-user" style="color: #ffffff;"></i><a href="./perfilAdmin.html">Perfil</a></li>
+                <li><i class="fa-solid fa-right-from-bracket" style="color: #ffffff;"></i><a id="logout" href="#">Cerrar
+                        Sesion</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <div>
+        <header>
+            <nav>
+                <h1>Panel de Administracion Dashboard</h1>
+                <div class="perfil">
+                    <p id="nombreCompleto">Bienvenido, Admin</p>
+                    <img id="imgAdmin" src="../../Back/API_Backoffice/uploads/default.jpg" alt="Foto de perfil">
+                </div>
+            </nav>
+        </header>
+
+        <div class="gestionPerfil">
+            <h2>Ingresar Unidades Habitacionales Nuevas</h2>
+
+            <form id="formCrearUnidades" class="formulariosAdmin">
+                <div class="columnasDobles">
+                    <label for="uni_bloque">Bloque:</label>
+                    <label for="uni_numero">Numero:</label>
+
+                    <input required name="uni_bloque" id="uni_bloque" type="text"
+                        title="Ingrese la letra correspondiente al bloque o seccion"
+                        placeholder="Ingrese la letra correspondiente al bloque o seccion">
+                    <input required name="uni_numero" id="uni_numero" type="number"
+                        title="Ingrese el numero correspondiente a la casa o departamento"
+                        placeholder="Ingrese el nummero correspondiente a la casa o departamento">
+
+                    <label for="uni_capacidad">Capacidad:</label>
+                    <label for="uni_tipo">Tipo:</label>
+
+                    <select required name="uni_capacidad" id="uni_capacidad"
+                        title="Ingrese la capacidad maxima de la unidad">
+                        <option value="" selected disabled>Selecciona una opción...</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="4">4</option>
+                        <option value="8">8</option>
+                    </select>
+
+                    <select required name="uni_tipo" id="uni_tipo" title="Ingrese el tipo de unidad a crear">
+                        <option value="" selected disabled>Selecciona una opción...</option>
+                        <option value="Casa">Casa</option>
+                        <option value="Departamento">Departamento</option>
+                    </select>
+                </div>
+
+                <button type="submit">Crear Unidad Habitacional</button>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer id="footer">
+
+            <div class="seccionesFooter">
+                <div class="informacionYRedes">
+                    <img src="../../Assets/img/cooperativas-vector-logo.png" alt="logoCooperativa" height="60px"
+                        width="60px">
+                    <p>Más que una cooperativa, una comunidad<span class="espacio">comprometida con el
+                            desarrollo de
+                            nuestros</span>socios y el bienestar colectivo.</p>
+                    <ul>
+                        <li><a href="https://facebook.com" target="_blank"><img src="../../Assets/img/logoFacebook.svg"
+                                    alt="Facebook" width="30px" height="30px"></a></li>
+                        <li><a href="https://instagram.com" target="_blank"><img
+                                    src="../../Assets/img/logoInstagram.svg" alt="Instagram" width="30px"
+                                    height="30px"></a></li>
+                        <li><a href="https://x.com" target="_blank"><img src="../../Assets/img/logoX.svg" alt="X"
+                                    width="30px" height="30px"></a></li>
+                    </ul>
+
+                </div>
+                <div class="enlacesRapidos">
+                    <h2>Enlaces</h2>
+                    <ul>
+                        <li><a href="./backoffice.html">Dashboard</a></li>
+                        <li><a href="./unidadHabitacionalAdmin.html">Unidad Habitacional</a></li>
+                        <li><a href="./tareasAdmin.html">Tareas</a></li>
+                        <li><a href="./pagosAdmin.html">Pagos</a></li>
+                        <li><a href="./justificantesAdmin.html">Justificantes</a></li>
+                        <li><a href="./asambleasAdmin.html">Asambleas</a></li>
+                        <li><a href="./perfilAdmin.html">Perfil</a></li>
+                        <li><a href="#" id="logout">Cerrar Sesion</a></li>
+                    </ul>
+                </div>
+
+                <div class="contactoFooter">
+                    <h2>Contacto</h2>
+                    <ul>
+                        <li><span><img src="../../Assets/img/correo.svg" alt="Correo" width="25px"
+                                    height="25px"></span>E-Mail:correo@correo.com</li>
+                        <li><span><img src="../../Assets/img/telefono.svg" alt="Telefono" width="25px"
+                                    height="25px"></span>Telefono: +598 99 123 456</li>
+                        <li><span><img src="../../Assets/img/casa.svg" alt="Local" width="25px"
+                                    height="25px"></span>Sucursal:
+                            Calle ficticia S86 M95</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="derechosReservados">
+                <p>PLP Tech 2025 todos los derechos reservados</p>
+            </div>
+
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../../Assets/js/funcionesGenerales.js"></script>
+    <script src="../../Assets/js/unidadAdmin.js"></script>
+</body>
+
+</html>

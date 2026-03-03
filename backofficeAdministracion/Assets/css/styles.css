@@ -1,0 +1,1143 @@
+:root {
+    --base: #ecedee;
+    --baseSombra: #969696;
+    --colorPrincipal: #0d3b66;
+    --colorSecundario: #2a7f62;
+    --colorSecundarioClaro: #5d9d7f;
+    --colorComplementario: #e67e22;
+    --colorComplementarioClaro: #f39c12;
+    --colorComplementarioOscuro: #d35400;
+    --colorComplementarioHover: #f1c40f;
+    --colorBlanco: #ffffff;
+    --colorTextoOscuro: #333333;
+    --colorTextoClaro: #eeeeee;
+    --colorHoverFilas: #e8ebf3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--base);
+    display: grid;
+    grid-template-columns: 1fr 7fr;
+    min-height: 100vh;
+}
+
+.home {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    margin: 200px auto;
+    box-sizing: border-box;
+}
+
+.home-body {
+    width: 50px;
+    height: 40px;
+    background: var(--colorSecundarioClaro);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -20%);
+}
+
+.home-body::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 30px solid var(--colorSecundarioClaro);
+    top: -27px;
+    left: calc(50% - 30px);
+}
+
+.home-body::after {
+    content: '';
+    position: absolute;
+    background: var(--colorSecundarioClaro);
+    height: 10px;
+    width: 7px;
+    top: -16px;
+    left: calc(50% - 3.5px);
+}
+
+.door {
+    position: absolute;
+    width: 15px;
+    height: 30px;
+    background: #fff;
+    bottom: 0;
+    right: 5px;
+}
+
+.window {
+    position: absolute;
+    width: 16px;
+    height: 25px;
+    background: #fff;
+    top: 7px;
+    left: 5px;
+}
+
+.window::before {
+    content: '';
+    position: absolute;
+    border: 2px solid var(--colorSecundarioClaro);
+    top: 3px;
+    width: 16px;
+}
+
+.window::after {
+    content: '';
+    position: absolute;
+    border: 2px solid var(--colorSecundarioClaro);
+    left: 6px;
+    height: 25px;
+}
+
+.spinner {
+    border: 7px solid #ccc;
+    border-top: 7px solid var(--colorSecundarioClaro);
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    margin-top: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 9;
+    background-color: #fff;
+    transition: 1s ease-in-out;
+}
+
+.loader-hidden {
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: 1s ease-in-out;
+}
+
+aside {
+    background-color: var(--colorSecundario);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 240px;
+    height: 100%;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+aside {
+    background-color: var(--colorSecundario);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 240px;
+    height: 100%;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.contenidoAside {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.contenidoAside img {
+    height: 80px;
+    width: 80px;
+    margin: 1.4rem;
+}
+
+.contenidoAside ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0 1rem;
+    width: 100%;
+}
+
+.contenidoAside ul li {
+    list-style: none;
+    margin-right: 1rem;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.contenidoAside ul li a {
+    position: relative;
+    display: inline-block;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--colorBlanco);
+    font-weight: 600;
+    padding: 0.6rem 0.4rem;
+    transition: ease-in-out 0.3s
+}
+
+.contenidoAside ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--colorComplementario);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+}
+
+.contenidoAside ul li a:hover::after {
+    transform: scaleX(1);
+}
+
+.contenidoAside ul li a:hover {
+    color: var(--colorComplementario);
+}
+
+.contenidoAside ul li a.activo {
+    display: inline;
+    color: var(--colorComplementario);
+    width: 100%;
+}
+
+header {
+    background-color: var(--colorPrincipal);
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+}
+
+header nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header nav img {
+    border-radius: 100%;
+    height: 40px;
+    width: 40px;
+    margin: 16px;
+}
+
+.perfil {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+header nav p {
+    color: var(--colorBlanco)
+}
+
+h1 {
+    margin: 1rem;
+    color: var(--base);
+}
+
+h2 {
+    margin: 1rem;
+    color: var(--colorSecundario);
+}
+
+.gestionPersonal {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 1.875rem;
+}
+
+.gestionPersonal article {
+    background: var(--colorBlanco);
+    border-radius: 0.625rem;
+    box-shadow: 0 0.25rem 0.9375rem rgba(0, 0, 0, 0.05);
+    padding: 1.25rem;
+    margin: 0 0.6rem;
+    transition: transform 0.3s;
+}
+
+.gestionPersonal article:hover {
+    transform: translateY(-5px);
+}
+
+.gestionTablas {
+    background-color: var(--colorBlanco);
+    margin: 0.8rem;
+    padding: 0.6rem 0;
+    border-radius: 0.4rem;
+}
+
+.gestionTablas h2 {
+    color: var(--colorSecundario);
+    padding: 1.4rem 1rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--colorBlanco);
+    border-radius: 0.375rem;
+    margin: 0;
+    padding: 0 2rem;
+    justify-content: center;
+}
+
+.columnasDobles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 0.5rem;
+}
+
+form label {
+    color: var(--colorPrincipal);
+    font-weight: bolder;
+    margin: 0.5rem 0 0.125rem 0;
+    margin-bottom: 0.4rem;
+}
+
+form input,
+form select,
+form textarea {
+    background-color: var(--colorFondoInput);
+    color: var(--colorTextoOscuro);
+    margin-bottom: 0.5rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    border: 0.125rem solid rgb(136, 136, 136);
+    height: 2.8rem;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0.3rem var(--colorComplementarioOscuro);
+    background-color: #f9f9f9;
+    color: black;
+}
+
+form input:invalid,
+form select:invalid,
+form textarea:invalid {
+    border: 0.125rem solid var(--colorSecundarioClaro);
+
+}
+
+form input:valid,
+form select:valid,
+form textarea:valid {
+    border: 0.125rem solid var(--colorComplementario);
+    background-color: var(--colorTexto);
+    color: black;
+}
+
+form div a {
+    color: var(--colorComplementario);
+    font-size: 1rem;
+}
+
+form button {
+    margin: 0.75rem auto;
+    padding: 1rem 3rem;
+    border-radius: 0.5rem;
+    background-color: var(--colorComplementario);
+    color: var(--colorTextoClaro);
+    border-style: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    font-size: 1rem;
+    width: 80%;
+}
+
+.tablaSolicitudes {
+    background: var(--colorBlanco);
+    margin: auto;
+    margin-bottom: 2rem;
+    width: 95%;
+    border-radius: 10px;
+    border-collapse: collapse;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.tablaSolicitudes thead {
+    background: var(--colorPrincipal);
+    color: var(--colorBlanco);
+}
+
+.tablaSolicitudes th {
+    padding: 0.875rem 1rem;
+}
+
+.tablaSolicitudes td {
+    padding: 0.875rem 1rem;
+    color: var(--colorTextoOscuro);
+    border: 1px solid var(--colorTextoClaro);
+}
+
+.tablaSolicitudes tbody tr {
+    transition: background 0.2s ease-in-out;
+}
+
+.tablaSolicitudes tbody tr:hover {
+    background-color: var(--colorHoverFilas);
+    transition: background 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.botonesAcciones {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagenTabla {
+    max-height: 8rem;
+    max-width: 8rem;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 0.2rem;
+    margin: 0.1rem
+}
+
+.btnAceptar {
+    background-color: rgba(32, 190, 11, 0.4);
+    transition: 0.2s ease-in-out;
+}
+
+.btnAceptar:hover {
+    background-color: rgb(32, 190, 11);
+    transition: 0.2s ease-in-out;
+}
+
+.btnRechazar {
+    background-color: rgba(255, 0, 0, 0.4);
+    transition: 0.2s ease-in-out;
+}
+
+.btnRechazar:hover {
+    background-color: rgb(255, 0, 0);
+    transition: 0.2s ease-in-out;
+}
+
+.btnTrabajo {
+    background-color: rgba(248, 197, 28, 0.4);
+    transition: 0.2s ease-in-out;
+}
+
+.btnTrabajo:hover {
+    background-color: rgba(248, 197, 28);
+    transition: 0.2s ease-in-out;
+}
+
+
+.gestionPerfil {
+    background-color: var(--colorBlanco);
+    margin: 0.8rem;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 20px var(--baseSombra);
+}
+
+
+#contenedores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 1rem;
+    margin: 0 auto;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: var(--colorBlanco);
+    padding: 1rem;
+    border-radius: 1rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease-in-out;
+}
+
+.tarjeta img {
+    background-color: var(--colorSecundario);
+    padding: 10px;
+    width: 128px;
+    height: 128px;
+    border-radius: 100%;
+}
+
+.tarjeta h2 {
+    color: var(--colorPrincipal);
+    margin: 0.5rem 0.5rem 0.5rem 2rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.tarjeta h3 {
+    color: var(--colorSecundario);
+    margin: 0.5rem 0.5rem 0.5rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.tarjeta h4 {
+    color: var(--colorTextoOscuro);
+    margin: 0.5rem 0.5rem 0.5rem 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.tarjeta h5 {
+    background-color: rgba(230, 126, 34, 0.4);
+    color: var(--colorComplementarioOscuro);
+    margin: 0.5rem 0 0 2rem;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 1rem;
+    align-self: flex-start;
+}
+
+.tarjeta button {
+    background-color: var(--colorComplementario);
+    color: var(--colorBlanco);
+    margin: 1rem 0.8rem 0 0.8rem;
+    padding: 0.8rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.tarjeta button:hover {
+    background-color: var(--colorComplementarioClaro);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+#detallePago {
+    margin: 0 0 0.4rem 1.4rem;
+}
+
+footer {
+    background-color: var(--colorPrincipal);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    min-height: 5rem;
+    padding: 2rem 1rem;
+}
+
+.seccionesFooter {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 75rem;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.informacionYRedes {
+    display: flex;
+    flex-direction: column;
+    max-width: 30%;
+    justify-content: center;
+    align-items: center;
+}
+
+.informacionYRedes img {
+    max-width: 7.5rem;
+    margin-bottom: 1rem;
+}
+
+.informacionYRedes ul {
+    display: flex;
+    flex-direction: row;
+    margin: 1rem 0;
+}
+
+.informacionYRedes ul li {
+    list-style: none;
+    padding: 0.375rem;
+}
+
+.informacionYRedes ul li a img {
+    height: 1.8rem;
+    width: 1.8rem;
+    transition: transform 0.3s ease;
+}
+
+.informacionYRedes ul li a:hover img {
+    transform: scale(1.1);
+}
+
+.informacionYRedes p {
+    color: var(--colorBlanco);
+    font-size: 1rem;
+    margin: auto;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.enlacesRapidos {
+    max-width: 30%;
+}
+
+.enlacesRapidos h2 {
+    color: var(--colorComplementarioOscuro);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.enlacesRapidos ul {
+    list-style: none;
+    padding: 0;
+}
+
+.enlacesRapidos ul li {
+    margin: 0.75rem 0;
+}
+
+.enlacesRapidos ul li a {
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: var(--colorBlanco);
+    display: flex;
+    align-items: center;
+    transition: ease-in-out 0.3s;
+}
+
+.enlacesRapidos ul li a:hover {
+    color: var(--colorComplementarioOscuro);
+    margin-left: 0.2rem;
+    transition: ease-in-out 0.3s;
+}
+
+.enlacesRapidos ul li a span {
+    color: var(--colorComplementarioOscuro);
+    font-weight: bolder;
+    margin-right: 0.5rem;
+}
+
+.contactoFooter {
+    max-width: 30%;
+    margin-right: 0;
+}
+
+.contactoFooter h2 {
+    color: var(--colorComplementarioOscuro);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.contactoFooter ul {
+    list-style: none;
+}
+
+.contactoFooter ul li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 0.75rem 0;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: var(--colorBlanco);
+
+}
+
+.contactoFooter ul li span {
+    margin-right: 0.75rem;
+    background-color: rgba(220, 220, 220, 0.2);
+    padding: 0.5rem;
+    border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.derechosReservados {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 0.0625rem solid rgba(255, 255, 255, 0.2);
+}
+
+.derechosReservados p {
+    text-align: center;
+    color: var(--colorBlanco);
+}
+
+.gestionTablas {
+    background-color: var(--colorBlanco);
+    margin: 0.8rem;
+    padding: 0.6rem 0;
+    border-radius: 0.4rem;
+}
+
+.gestionTablas h2 {
+    color: var(--colorSecundario);
+    padding: 1.4rem 1rem;
+}
+
+#tarjetaPerfil {
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+    background-color: var(--colorBlanco);
+}
+
+#tarjetaPerfil img {
+    width: 16rem;
+    height: 16rem;
+    border-radius: 100%;
+    margin: 0rem 2rem;
+}
+
+#tarjetaPerfil div ul {
+    list-style: none;
+}
+
+#tarjetaPerfil div ul li {
+    color: var(--colorPrincipal);
+    margin: 2rem;
+    font-size: larger;
+    font-weight: 800;
+}
+
+.tablaInformacion {
+    background-color: var(--colorBlanco);
+    margin: auto;
+    margin-bottom: 2rem;
+    width: 95%;
+    border-radius: 10px;
+    border-collapse: collapse;
+    overflow-x: scroll;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tablaInformacion thead {
+    background-color: var(--colorPrincipal);
+    color: var(--colorBlanco);
+}
+
+.tablaInformacion th {
+    padding: 0.875rem 1rem;
+    text-align: left;
+}
+
+.tablaInformacion td {
+    padding: 0.875rem 1rem;
+    color: var(--colorTextoOscuro);
+    border: 1px solid var(--colorTextoClaro);
+}
+
+.tablaInformacion tbody tr {
+    transition: 0.2s ease-in-out;
+}
+
+.tablaInformacion tbody tr:hover {
+    background-color: var(--colorHoverFilas);
+    transition: 0.2s ease-in-out;
+}
+
+
+.gestionTablas {
+    background-color: var(--colorBlanco);
+    margin: 0.8rem;
+    padding: 0.6rem 0;
+    border-radius: 0.4rem;
+}
+
+.gestionTablas h2 {
+    color: var(--colorSecundario);
+    padding: 1.4rem 1rem;
+}
+
+
+.tablaInformacion {
+    background-color: var(--colorBlanco);
+    margin: auto;
+    margin-bottom: 2rem;
+    width: 95%;
+    border-radius: 10px;
+    border-collapse: collapse;
+    overflow-x: scroll;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tablaInformacion thead {
+    background-color: var(--colorPrincipal);
+    color: var(--colorBlanco);
+}
+
+.tablaInformacion th {
+    padding: 0.875rem 1rem;
+    text-align: left;
+}
+
+.tablaInformacion td {
+    padding: 0.875rem 1rem;
+    color: var(--colorTextoOscuro);
+    border: 1px solid var(--colorTextoClaro);
+}
+
+.tablaInformacion tbody tr {
+    transition: 0.2s ease-in-out;
+}
+
+.tablaInformacion tbody tr:hover {
+    background-color: var(--colorHoverFilas);
+    transition: 0.2s ease-in-out;
+}
+
+.columnasDobles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 0.5rem;
+}
+
+.formulariosAdmin label {
+    color: var(--colorPrincipal);
+    font-weight: bolder;
+    margin: 0.5rem 0 0.125rem 0;
+    margin-bottom: 0.4rem;
+}
+
+.formulariosAdmin input,
+.formulariosAdmin select,
+.formulariosAdmin textarea {
+    background-color: var(--colorFondoInput);
+    color: var(--colorTextoOscuro);
+    margin-bottom: 0.5rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    border: 0.125rem solid rgb(136, 136, 136);
+    height: 2.8rem;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.formulariosAdmin input:focus,
+.formulariosAdmin select:focus,
+.formulariosAdmin textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0.3rem var(--colorComplementarioOscuro);
+    background-color: #f9f9f9;
+    color: black;
+}
+
+.formulariosAdmin input:invalid,
+.formulariosAdmin select:invalid,
+.formulariosAdmin textarea:invalid {
+    border: 0.125rem solid var(--colorComplementario);
+}
+
+.formulariosAdmin input:valid,
+.formulariosAdmin select:valid,
+.formulariosAdmin textarea:valid {
+    border: 0.125rem solid var(--colorSecundarioClaro);
+    background-color: var(--colorTexto);
+    color: black;
+}
+
+.formulariosAdmin div a {
+    color: var(--colorComplementario);
+    font-size: 1rem;
+}
+
+.formulariosAdmin button {
+    margin: 0.75rem auto;
+    padding: 1rem 3rem;
+    border-radius: 0.5rem;
+    background-color: var(--colorComplementario);
+    color: var(--colorTextoClaro);
+    border-style: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    font-size: 1rem;
+    width: 100%;
+}
+
+
+@media (max-width: 900px) {
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    aside {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+
+    }
+
+    .contenidoAside {
+        background-color: var(--colorSecundario);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        position: relative;
+        width: 100%;
+        height: auto;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .contenidoAside ul {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .contenidoAside ul li {
+        list-style: none;
+        margin-right: 1rem;
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .contenidoAside ul li a {
+        text-decoration: none;
+        color: var(--colorBlanco);
+        font-weight: 600;
+        padding: 0.6rem 1.1rem;
+        transition: ease-in-out 0.3s
+    }
+
+    .contenidoAside ul li a:hover {
+        color: var(--colorComplementario);
+    }
+
+    header {
+        padding-bottom: 0;
+    }
+
+    .gestionPersonal {
+        grid-template-columns: repeat(2, 1fr);
+        margin-bottom: 0;
+    }
+
+    .gestionPersonal article {
+        padding: 0.5rem;
+        margin: 1rem 0.6rem;
+        text-align: center;
+    }
+
+
+
+    .tablaInformacion {
+        overflow-x: scroll;
+        border-radius: 8px;
+    }
+
+    .tablaInformacion thead {
+        position: sticky;
+        left: 0;
+    }
+
+    .gestionTablas {
+        overflow-x: scroll;
+
+        padding: 0.5rem;
+        margin: 0.5rem;
+    }
+
+    .gestionTablas h2 {
+        padding: 1rem;
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    #contenedores {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+        padding: 0.8rem;
+    }
+
+    .tarjeta h2 {
+        font-size: 1rem;
+    }
+
+    .tarjeta h3 {
+        font-size: 0.9rem;
+    }
+
+    .tarjeta h4 {
+        color: var(--colorTextoOscuro);
+        margin: 0.5rem 0.5rem 0.5rem 2rem;
+        font-size: 0.7rem;
+        font-weight: 500;
+    }
+
+    .tarjeta h5 {
+        background-color: rgba(230, 126, 34, 0.4);
+        color: var(--colorComplementarioOscuro);
+        margin: 0.5rem 0 0 2rem;
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border-radius: 1rem;
+        align-self: flex-start;
+    }
+
+    .tarjeta button {
+        background-color: var(--colorComplementario);
+        color: var(--colorBlanco);
+        margin: 0.8rem 0.6rem 0 0.6rem;
+        padding: 0.6rem;
+        font-weight: 600;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .tarjeta button:hover {
+        background-color: var(--colorComplementarioClaro);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .seccionesFooter {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .informacionYRedes p {
+        text-align: center;
+    }
+
+    .enlacesRapidos h2 {
+        text-align: center;
+    }
+
+    .enlacesRapidos ul li a {
+        justify-content: center;
+    }
+
+    .enlacesRapidos ul li a:hover {
+        margin-left: 0rem;
+        transform: scale(1.1);
+        transition: ease-in-out 0.3s;
+    }
+
+    .contactoFooter {
+        max-width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+
+    .contactoFooter h2 {
+        margin-bottom: 0rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .gestionPersonal {
+        grid-template-columns: 1fr;
+    }
+
+    .gestionPersonal article {
+        padding: 0.5rem;
+        margin: 1rem 0.6rem;
+        text-align: center;
+    }
+
+    .gestionTablas h2 {
+        text-align: center;
+    }
+
+    #contenedores {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 0.8rem;
+        padding: 0.8rem;
+    }
+
+    .tablaInformacion {
+        min-width: 100%;
+    }
+
+    .tablaInformacion th,
+    .tablaInformacion td {
+        padding: 0.6rem 0.7rem;
+        min-width: 120px;
+    }
+
+    .seccionesFooter {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .informacionYRedes p {
+        text-align: center;
+    }
+
+    .enlacesRapidos h2 {
+        text-align: center;
+    }
+
+    .enlacesRapidos ul li a {
+        justify-content: center;
+    }
+
+    .enlacesRapidos ul li a:hover {
+        margin-left: 0rem;
+        transform: scale(1.1);
+        transition: ease-in-out 0.3s;
+    }
+
+    .contactoFooter {
+        max-width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+
+    .contactoFooter h2 {
+        margin-bottom: 0rem;
+    }
+
+
+
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backoffice | Inicio de Sesion</title>
+    <link rel="stylesheet" href="../../Assets/css/login.css">
+</head>
+
+<body>
+    <div class="loader">
+        <div class="home">
+            <div class="spinner"></div>
+            <div class="home-body">
+                <div class="door"></div>
+                <div class="window"></div>
+            </div>
+        </div>
+    </div>
+
+    <header id="header">
+        <a href="../index.html"><img src="../../Assets/img/cooperativas-vector-logo.png" alt="Logo de COVISAB"></a>
+    </header>
+
+    <form id="formRegAdm" enctype="multipart/form-data" method="POST">
+        <div>
+            <h2>Formulario de Registro de Administradores</h2>
+        </div>
+        <div class="nombreYApellido">
+            <label for="usr_nombre" placeholder="Nombre">Nombre:</label>
+            <label for="usr_apellido" placeholder="Apellido">Apellido:</label>
+            <input required name="usr_nombre" id="usr_nombre" type="text" placeholder="Ryan"
+                pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{2,40}$" title="Ingrese su nombre">
+            <input required name="usr_apellido" id="usr_apellido" type="text" placeholder="Breaux"
+                pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{2,40}$" title="Ingrese su apellido">
+        </div>
+
+        <label for="usr_ci">Cedula de Identidad:</label>
+        <input required name="usr_ci" id="usr_ci" type="text" placeholder="12345678" pattern="^\d{8}$"
+            title="Ingrese su CI sin puntos ni guiones">
+
+        <label for="usr_nac">Fecha de Nacimiento:</label>
+        <input required name="usr_nac" id="usr_nac" type="date" title="Ingrese su fecha de nacimiento"
+            pattern="\d{4}-\d{2}-\d{2}">
+
+        <label for="usr_email">Correo Electronico:</label>
+        <input required name="usr_email" id="usr_email" type="email" placeholder="ejemplo@gmail.com"
+            title="Ingrese su correo electronico">
+
+        <label for="usr_pass">Contraseña:</label>
+        <div class="passMostrar">
+            <input required name="usr_pass" id="usr_pass" type="password" placeholder="SlFpLp25"
+                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                title="Debe contener al menos 8 caracteres, una letra mayúscula, una minúscula y un número">
+            <button type="button" id="mostrarPass">
+                <span><img id="iconoOjoPass" src="../../Assets/img/ojoCerrado.svg" alt="Ojo cerrado" width="20px"
+                        height="20px"></span>
+            </button>
+        </div>
+
+        <label for="usr_passVer">Confirmcion de Contraseña:</label>
+        <div class="passMostrar">
+            <input required name="usr_passVer" id="usr_passVer" type="password" placeholder="SlFpLp25"
+                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                title="Debe contener al menos 8 caracteres, una letra mayúscula, una minúscula y un número">
+            <button type="button" id="mostrarPassVer">
+                <span><img id="iconoOjoPassVer" src="../../Assets/img/ojoCerrado.svg" alt="Ojo cerrado" width="20px"
+                        height="20px"></span>
+            </button>
+        </div>
+
+        <label for="usr_tel">Telefono:</label>
+        <input required name="usr_tel" id="usr_tel" type="tel" placeholder="092456789" pattern="^\d{9}$"
+            title="Ingrese su numero de telefono, debe cumplir con el formato indicado en la plantilla de ejemplo">
+
+        <label for="imagen">Foto de Perfil</label>
+        <input type="file" id="imagen" name="imagen" accept="image/*" required>
+
+        <label for="keyRegAdm">Clave de Seguridad:</label>
+        <input required name="keyRegAdm" id="keyRegAdm" type="text"
+            placeholder="Clave provista a la cooperativa por la empresa"
+            title="Clave provista a la cooperativa por la empresa">
+
+        <div class="terminosCondiciones">
+            <input required name="chkTerms" id="chkTerms" type="checkbox">
+            <h2>He leido y acepto los <a href="#">terminos y condiciones</a> de COVISAB</h2>
+        </div>
+
+        <button type="submit">Enviar Solicitud</button>
+    </form>
+
+    <!-- Footer -->
+    <footer id="footer">
+
+        <div class="seccionesFooter">
+            <div class="informacionYRedes">
+                <img src="../../Assets/img/cooperativas-vector-logo.png" alt="logoCooperativa" height="60px"
+                    width="60px">
+                <p>Más que una cooperativa, una comunidad<span class="espacio">comprometida con el desarrollo de
+                        nuestros</span>socios y el bienestar colectivo.</p>
+                <ul>
+                    <li><a href="https://facebook.com" target="_blank"><img src="../../Assets/img/logoFacebook.svg"
+                                alt="Facebook" width="30px" height="30px"></a></li>
+                    <li><a href="https://instagram.com" target="_blank"><img src="../../Assets/img/logoInstagram.svg"
+                                alt="Instagram" width="30px" height="30px"></a></li>
+                    <li><a href="https://x.com" target="_blank"><img src="../../Assets/img/logoX.svg" alt="X"
+                                width="30px" height="30px"></a></li>
+                </ul>
+
+            </div>
+
+            <div class="contactoFooter">
+                <h2>Contacto</h2>
+                <ul>
+                    <li><span><img src="../../Assets/img/correo.svg" alt="Correo" width="25px" height="25px"></span>
+                        E-Mail:
+                        correo@correo.com</li>
+                    <li><span><img src="../../Assets/img/telefono.svg" alt="Telefono" width="25px"
+                                height="25px"></span>Telefono: +598 99 123 456</li>
+                    <li><span><img src="../../Assets/img/casa.svg" alt="Local" width="25px"
+                                height="25px"></span>Sucursal:
+                        Calle ficticia S86 M95</li>
+                </ul>
+            </div>
+        </div>
+        <div class="derechosReservados">
+            <p>PLP Tech 2025 todos los derechos reservadosÑ</p>
+        </div>
+
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../../Assets/js/funcionesGenerales.js"></script>
+    <script src="../../Assets/js/registerAdmin.js"></script>
+</body>
+
+</html>

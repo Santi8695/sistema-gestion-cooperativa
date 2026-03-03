@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVISAB Admin | Pagos</title>
+    <link rel="stylesheet" href="../../Assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="loader">
+        <div class="home">
+            <div class="spinner"></div>
+            <div class="home-body">
+                <div class="door"></div>
+                <div class="window"></div>
+            </div>
+        </div>
+    </div>
+
+    <aside>
+        <div class="contenidoAside">
+            <a href="./backoffice.html"><img src="../../Assets/img/cooperativas-vector-logo.png"
+                    alt="Logo de COVISAB"></a>
+            <ul>
+                <li> <i class="fa-solid fa-chart-line" style="color: #ffffff;"></i><a
+                        href="./backoffice.html">Dashboard</a></li>
+                <li> <i class="fa-solid fa-house" style="color: #ffffff;"></i> <a
+                        href="./unidadHabitacionalAdmin.html">Unidad Habitacional</a></li>
+                <li><i class="fa-solid fa-hammer" style="color: #ffffff;"></i><a href="./tareasAdmin.html">Tareas</a>
+                </li>
+                <li><i class="fa-solid fa-dollar-sign" style="color: #e67e22;"></i><a class="activo"
+                        href="./pagosAdmin.html">Pagos</a>
+                </li>
+                <li><i class="fa-solid fa-file-medical" style="color: #ffffff;"></i><a
+                        href="./justificantesAdmin.html">Justificantes</a></li>
+                <li><i class="fa-solid fa-handshake" style="color: #ffffff;"></i><a
+                        href="./asambleasAdmin.html">Asamblea</a>
+                </li>
+
+                <li><i class="fa-solid fa-user" style="color: #ffffff;"></i><a href="./perfilAdmin.html">Perfil</a></li>
+                <li><i class="fa-solid fa-right-from-bracket" style="color: #ffffff;"></i><a id="logout" href="#">Cerrar
+                        Sesion</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <div>
+        <header>
+            <nav>
+                <h1>Panel de Administracion Dashboard</h1>
+                <div class="perfil">
+                    <p id="nombreCompleto">Bienvenido, Admin</p>
+                    <img id="imgAdmin" src="../../Back/API_Backoffice/uploads/default.jpg" alt="Foto de perfil">
+                </div>
+            </nav>
+        </header>
+
+        <div id="contenedores">
+            <div class="tarjeta">
+                <img src="../../Assets/img/recMensual.svg" alt="Ilustracion sobre Recaudaciones Mensuales">
+                <h2>Recaudaciones Mensuales</h2>
+                <h3 id="campoPagoMensual"></h3>
+                <h4 id="campoCrecimientoMensual"></h4>
+            </div>
+            <div class="tarjeta">
+                <img src="../../Assets/img/recAnual.svg" alt="Ilustracion sobre Recaudaciones Anuales">
+                <h2>Recaudaciones Anuales</h2>
+                <h3 id="campoPagoAnual"></h3>
+                <h4 id="campoCrecimientoAnual">Comparacion con el mes pasado</h4>
+            </div>
+            <div class="tarjeta">
+                <img src="../../Assets/img/atraso.svg" alt="Ilustracion sobre Pagos Atrasados">
+                <h2>Pago Atrasados</h2>
+                <h3 id="campoPagoAtrasado"></h3>
+                <h4 id="campoPagoAtrasadoMensual">Comparacion con el mes pasado</h4>
+            </div>
+        </div>
+
+        <div class="gestionPerfil">
+            <h2>Ingresar Pagos Nuevos</h2>
+
+            <form id="formCrearPagos" class="formulariosAdmin">
+                <div class="columnasDobles">
+                    <label for="pago_cuota">Monto:</label>
+                    <label for="pago_tipo">Tipo:</label>
+
+                    <input required name="pago_cuota" id="pago_cuota" type="text"
+                        title="Ingrese el valor de la cuota a ingresar" placeholder="1500">
+
+                    <select required name="pago_tipo" id="pago_tipo" title="Ingrese el tipo de pago a ingresar">
+                        <option value="" selected disabled>Selecciona una opción...</option>
+                        <option value="Cuota">Cuota</option>
+                        <option value="Recargo">Recargo</option>
+                    </select>
+
+                    <label for="pago_fechaInicial">Fecha de Inicio:</label>
+                    <label for="pago_fechaFinal">Fecha de Finalizacion:</label>
+
+                    <input required name="pago_fechaInicial" id="pago_fechaInicial" type="date"
+                        title="Ingrese la fecha de inicio del pago">
+                    <input required name="pago_fechaFinal" id="pago_fechaFinal" type="date"
+                        title="Ingrese la fecha de finalizaion del pago">
+                </div>
+
+                <textarea name="pago_desc" id="pago_desc" title="Ingrese una breve descripcion del pago/recargo..."
+                    placeholder="Ingrese una breve descripcion del pago/recargo..."></textarea>
+
+
+                <button type="submit">Generar Pago</button>
+            </form>
+        </div>
+
+        <div class="gestionTablas">
+            <h2>Validacion de Comprobantes de Pago</h2>
+
+            <table class="tablaInformacion">
+                <thead>
+                    <tr>
+                        <th>Unidad Habitacional</th>
+                        <th>Numero de Pago</th>
+                        <th>Tipo</th>
+                        <th>Descripcion</th>
+                        <th>Monto</th>
+                        <th>Fecha de Realizacion</th>
+                        <th>Comprobantes</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="pagosBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <footer id="footer">
+
+            <div class="seccionesFooter">
+                <div class="informacionYRedes">
+                    <img src="../../Assets/img/cooperativas-vector-logo.png" alt="logoCooperativa" height="60px"
+                        width="60px">
+                    <p>Más que una cooperativa, una comunidad<span class="espacio">comprometida con el
+                            desarrollo de
+                            nuestros</span>socios y el bienestar colectivo.</p>
+                    <ul>
+                        <li><a href="https://facebook.com" target="_blank"><img src="../../Assets/img/logoFacebook.svg"
+                                    alt="Facebook" width="30px" height="30px"></a></li>
+                        <li><a href="https://instagram.com" target="_blank"><img
+                                    src="../../Assets/img/logoInstagram.svg" alt="Instagram" width="30px"
+                                    height="30px"></a></li>
+                        <li><a href="https://x.com" target="_blank"><img src="../../Assets/img/logoX.svg" alt="X"
+                                    width="30px" height="30px"></a></li>
+                    </ul>
+
+                </div>
+                <div class="enlacesRapidos">
+                    <h2>Enlaces</h2>
+                    <ul>
+                        <li><a href="./backoffice.html">Dashboard</a></li>
+                        <li><a href="./unidadHabitacionalAdmin.html">Unidad Habitacional</a></li>
+                        <li><a href="./tareasAdmin.html">Tareas</a></li>
+                        <li><a href="./pagosAdmin.html">Pagos</a></li>
+                        <li><a href="./justificantesAdmin.html">Justificantes</a></li>
+                        <li><a href="./asambleasAdmin.html">Asambleas</a></li>
+                        <li><a href="./perfilAdmin.html">Perfil</a></li>
+                        <li><a href="#" id="logout">Cerrar Sesion</a></li>
+                    </ul>
+                </div>
+
+                <div class="contactoFooter">
+                    <h2>Contacto</h2>
+                    <ul>
+                        <li><span><img src="../../Assets/img/correo.svg" alt="Correo" width="25px"
+                                    height="25px"></span>E-Mail:correo@correo.com</li>
+                        <li><span><img src="../../Assets/img/telefono.svg" alt="Telefono" width="25px"
+                                    height="25px"></span>Telefono: +598 99 123 456</li>
+                        <li><span><img src="../../Assets/img/casa.svg" alt="Local" width="25px"
+                                    height="25px"></span>Sucursal:
+                            Calle ficticia S86 M95</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="derechosReservados">
+                <p>PLP Tech 2025 todos los derechos reservados</p>
+            </div>
+
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../../Assets/js/funcionesGenerales.js"></script>
+    <script src="../../Assets/js/pagoAdmin.js"></script>
+</body>
+
+</html>
